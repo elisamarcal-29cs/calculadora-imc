@@ -1,0 +1,121 @@
+Calculadora de IMC via CLI.
+Aluna: Elisa Marçal Miranda.
+Ciencia da computação.
+
+______________________________________________________________________________________________________________________
+
+Objetivo:
+
+Montar uma calculadora de IMC através do sistema de linha de comando.
+Ele deve ser capaz de fornecer o IMC do usuário cadastrado, ser capaz de fornecer uma análise diferente
+se o usuário for atleta e e manter um histórico cadastro.
+
+______________________________________________________________________________________________________________________
+
+Pré-requisitos:
+
+Java 17 ou superior (JDK)
+Maven 3.8 ou superior
+______________________________________________________________________________________________________________________
+
+Como compilar:
+
+Na raiz do projeto (onde está o pom.xml), execute:
+
+mvn package
+Isso vai compilar o código e gerar o arquivo executável em target/calculadora-imc-1.0.0.jar.
+
+Se quiser só compilar sem gerar o .jar, use:
+
+mvn compile
+Como executar
+Depois de compilar com mvn package, rode:
+
+java -jar target/calculadora-imc-1.0.0.jar
+Alternativa, sem gerar o jar:
+
+mvn exec:java -Dexec.mainClass="Main"
+
+Ou, direto pelo IntelliJ: abra o projeto, clique com o botão direito em Main.java e selecione Run 'Main.main()'.
+______________________________________________________________________________________________________________________
+
+
+Demonstração de uso:
+
+=========================================
+   CALCULADORA DE IMC - POO
+=========================================
+----------------------------------------
+[1] Cadastrar Pessoa comum
+[2] Cadastrar Atleta
+[3] Calcular e exibir IMC da última pessoa cadastrada
+[4] Exibir histórico de cálculos
+[0] Encerrar o sistema
+----------------------------------------
+Escolha uma opção: 1
+--- Cadastro de Pessoa ---
+Nome: Maria
+Idade: 28
+Peso (kg): 70
+Altura (m): 1.75
+Pessoa cadastrada com sucesso!
+Pessoa: Maria| Idade: 28| Peso: 70.0kg | Altura: 1.75m.
+
+Escolha uma opção: 3
+Maria -> IMC: 22.86 (Peso normal)
+
+Escolha uma opção: 2
+--- Cadastro de Atleta ---
+Nome: João
+Idade: 24
+Peso (kg): 95
+Altura (m): 1.90
+Modalidade esportiva: Rugby
+Atleta cadastrado com sucesso!
+Pessoa: João| Idade: 24| Peso: 95.0kg | Altura: 1.9m.| Modalidade: Rugby
+
+Escolha uma opção: 3
+João -> IMC: 26.32 (Ideal para atleta)
+
+Escolha uma opção: 4
+ -> Maria -> IMC: 22.86 (Peso normal)
+ -> João -> IMC: 26.32 (Ideal para atleta)
+
+Escolha uma opção: 0
+Encerrando o sistema. Até logo!
+
+______________________________________________________________________________________________________________________
+
+Estrutura do projeto:
+
+
+Atleta.java	--> Herda de Pessoa; sobrescreve classificarIMC() e exibirPerfil() (polimorfismo).
+CalculadoraIMC.java -->	Interface com o contrato de cálculo e classificação do IMC.
+CalculadoraRecursiva.java --> utiliza recursão para resolver a potenciação em (altura)².
+EntradaInvalidaException.java --> lida com entradas inválidas.
+Historico.java	--> histórico de cálculos e registros feitos durante a execução do programa.
+Main.java -->	página principal, possui o menu e a interface que será apresentada ao usuário.
+Pessoa.java -->	Herda de PessoaBase, implementa CalculadoraIMC; encapsula peso e altura.
+PessoaBase.java	--> Classe abstrata com nome, idade e o método abstrato exibirPerfil().
+SistemaIMC.java	--> Possui um Historico (composição); faz o cálculo do IMC e o registra.
+
+
+
+______________________________________________________________________________________________________________________
+
+Conceitos aplicados:
+
+- Encapsulamento: protege os atributos internos de Pessoa, obrigando que as interações sejam feitas através
+dos métodos públicos getters/setters;
+
+- Herança: (Atleta / Pessoa / PessoaBase);
+
+- Polimorfismo (@Override): garante que estou sobrescrevendo um método ao invés de criar um novo - classe filha possui
+mesmo nome de classe pai mas possui comportamentos diferente;
+
+- Recursão (CalculadoraRecursiva.potencia() -->  (altura)² e
+
+- Tratamento de exceções com a classe personalizada EntradaInvalidaException:
+ impede que o programa se encerre caso o usuário utilize entradas inválidas.
+
+
